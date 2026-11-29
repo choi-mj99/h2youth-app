@@ -237,27 +237,8 @@ function vN() {
 }
 
 function vE() {
-  function editEvent(id) {
-  if (!me.exec) return toast('임원만 수정할 수 있습니다');
-  const e = E.find(x => x.id === id);
-  openM(`<h3>일정 수정</h3>
-    <label>날짜</label><input id="ee_d" type="date" value="${esc(e.date)}">
-    <label>제목</label><input id="ee_t" value="${esc(e.title)}">
-    <label>장소 (카카오맵으로 열려요)</label><input id="ee_p" value="${esc(e.place || '')}">
-    <button class="btn" onclick="saveEvent('${id}')">저장</button>
-    <button class="btn g" onclick="closeM()">취소</button>`);
-}
+  
 
-async function saveEvent(id) {
-  const { data, error } = await sb.from('events').update({
-    date: $('ee_d').value,
-    title: $('ee_t').value.trim(),
-    place: $('ee_p').value.trim()
-  }).eq('id', id).select();
-  if (error) return toast('저장 실패: ' + error.message);
-  if (!data || data.length === 0) return toast('권한이 없어 저장되지 않았습니다');
-  closeM(); toast('일정이 수정되었습니다'); loadAll();
-}
   const L = [...E].sort((a, b) => a.date.localeCompare(b.date));
   const row = e => `<div class="card" style="display:flex;gap:12px">
     <div style="text-align:center;min-width:48px"><b style="font-size:22px">${esc(e.date.slice(8, 10))}</b><div class="mut">${esc(e.date.slice(5, 7))}월</div></div>
@@ -492,12 +473,6 @@ async function addEvent(e) {
   closeM(); toast('일정이 등록되었습니다'); loadAll();
 }
 
-async function delEvent(id) {
-  if (!confirm('이 일정을 삭제할까요?')) return;
-  const { error } = await sb.from('events').delete().eq('id', id);
-  if (error) toast(error.message);
-  loadAll();
-}
 
 /* ===== 사진 ===== */
 function shrink(f) {
@@ -530,7 +505,35 @@ async function delPhoto(i) {
   await sb.from('group_photos').delete().eq('idx', i);
   loadAll();
 }
+function editEvent(id) {
+  if (!me.exec) return toast('임원만 수정할 수 있습니다');
+  const e = E.find(x => x.id === id);
+  openM(`<h3>일정 수정</h3>
+    <label>날짜</label><input id="ee_d" type="date" value="${esc(e.date)}">
+    <label>제목</label><input id="ee_t" value="${esc(e.title)}">
+    <label>장소 (카카오맵으로 열려요)</label><input id="ee_p" value="${esc(e.place || '')}">
+    <button class="btn" onclick="saveEvent('${id}')">저장</button>
+    <button class="btn g" onclick="closeM()">취소</button>`);
+}
 
+async function saveEvent(id) {
+  const { data, error } = await sb.from('events').update({
+    date: $('ee_d').value,
+    title: $('ee_t').value.trim(),
+    place: $('ee_p').value.trim()
+  }).eq('id', id).select();
+  if (error) return toast('저장 실패: ' + error.message);
+  if (!data || data.length === 0) return toast('권한이 없어 저장되지 않았습니다');
+  closeM(); toast('일정이 수정되었습니다'); loadAll();
+}
+
+async function delEvent(id) {
+  if (!confirm('이 일정을 삭제할까요?')) return;
+  const { data, error } = await sb.from('events').delete().eq('id', id).select();
+  if (error) return toast('삭제 실패: ' + error.message);
+  if (!data || data.length === 0) return toast('권한이 없어 삭제되지 않았습니다');
+  toast('삭제되었습니다'); loadAll();
+}
 start();
 </script>
 </body>
