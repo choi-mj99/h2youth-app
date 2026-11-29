@@ -154,11 +154,18 @@ async function signup(e) {
   if (error) return toast('가입 실패: ' + error.message);
   if (!data.session) return toast('이메일 인증이 켜져 있습니다. Supabase 설정에서 끄고 다시 시도해 주세요');
   const u = data.user;
-  const { error: e2 } = await sb.from('members').insert({
+
+  const { error: e1 } = await sb.from('members').insert({
     id: u.id, name: $('rn').value.trim(), bap: $('rb').value.trim(),
-    grp: $('rg').value, phone: normPhone($('rph').value), title: '', exec: false
+    grp: $('rg').value, title: '', exec: false
   });
-  if (e2) return toast('회원 정보 저장 실패: ' + e2.message);
+  if (e1) return toast('회원 정보 저장 실패: ' + e1.message);
+
+  const { error: e2 } = await sb.from('member_contacts').insert({
+    id: u.id, phone: normPhone($('rph').value)
+  });
+  if (e2) return toast('연락처 저장 실패: ' + e2.message);
+
   await enter(u.id);
   toast('가입되었습니다. 환영합니다!');
 }
@@ -179,16 +186,22 @@ async function start() {
 
 /* ===== 데이터 ===== */
 async function loadAll() {
-  const [m, n, e, v, g] = await Promise.all([
+  const [m, n, e, v, g, c] = await Promise.all([
     sb.from('members').select('*'),
     sb.from('notices').select('*').order('ts', { ascending: false }),
     sb.from('events').select('*').order('date'),
     sb.from('votes').select('*'),
-    sb.from('group_photos').select('*')
+    sb.from('group_photos').select('*'),
+    sb.from('member_contacts').select('*')
   ]);
-  const err = [m, n, e, v, g].find(r => r.error);
+  const err = [m, n, e, v, g, c].find(r => r.error);
   if (err) toast('데이터 오류: ' + err.error.message);
-  M = m.data || []; N = n.data || []; E = e.data || []; V = v.data || [];
+
+  const PH = {};
+  (c.data || []).forEach(r => PH[r.id] = r.phone);
+  M = (m.data || []).map(r => ({ ...r, phone: PH[r.id] || '' }));
+
+  N = n.data || []; E = e.data || []; V = v.data || [];
   G = {}; (g.data || []).forEach(r => G[r.idx] = r.photo);
   if (me) me = M.find(x => x.id === me.id) || me;
   render();
