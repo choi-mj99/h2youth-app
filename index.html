@@ -237,12 +237,36 @@ function vN() {
 }
 
 function vE() {
+  function editEvent(id) {
+  if (!me.exec) return toast('임원만 수정할 수 있습니다');
+  const e = E.find(x => x.id === id);
+  openM(`<h3>일정 수정</h3>
+    <label>날짜</label><input id="ee_d" type="date" value="${esc(e.date)}">
+    <label>제목</label><input id="ee_t" value="${esc(e.title)}">
+    <label>장소 (카카오맵으로 열려요)</label><input id="ee_p" value="${esc(e.place || '')}">
+    <button class="btn" onclick="saveEvent('${id}')">저장</button>
+    <button class="btn g" onclick="closeM()">취소</button>`);
+}
+
+async function saveEvent(id) {
+  const { data, error } = await sb.from('events').update({
+    date: $('ee_d').value,
+    title: $('ee_t').value.trim(),
+    place: $('ee_p').value.trim()
+  }).eq('id', id).select();
+  if (error) return toast('저장 실패: ' + error.message);
+  if (!data || data.length === 0) return toast('권한이 없어 저장되지 않았습니다');
+  closeM(); toast('일정이 수정되었습니다'); loadAll();
+}
   const L = [...E].sort((a, b) => a.date.localeCompare(b.date));
   const row = e => `<div class="card" style="display:flex;gap:12px">
     <div style="text-align:center;min-width:48px"><b style="font-size:22px">${esc(e.date.slice(8, 10))}</b><div class="mut">${esc(e.date.slice(5, 7))}월</div></div>
     <div style="flex:1"><span class="tag">${dday(e.date)}</span><h3 style="margin:4px 0">${esc(e.title)}</h3>
     ${e.place ? `<div class="mut">📍 <a href="https://map.kakao.com/link/search/${encodeURIComponent(e.place)}" target="_blank" rel="noopener">${esc(e.place)}</a></div>` : ''}
-    ${me.exec ? `<button class="btn r s" onclick="delEvent('${e.id}')">삭제</button>` : ''}</div></div>`;
+    ${me.exec ? `<div style="display:flex;gap:4px;margin-top:6px">
+      <button class="btn g s" onclick="editEvent('${e.id}')">수정</button>
+      <button class="btn r s" onclick="delEvent('${e.id}')">삭제</button>
+    </div>` : ''}</div></div>`;
   return (me.exec ? `<button class="btn" onclick="newEvent()">일정 등록</button>` : '') +
     (L.map(row).join('') || '<p class="mut" style="text-align:center;padding:30px">등록된 일정이 없습니다.</p>');
 }
