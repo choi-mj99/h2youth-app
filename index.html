@@ -311,27 +311,16 @@ async function saveMember(id) {
   const m = M.find(x => x.id === id);
   const grp = $('em_g').value;
   const info = { name: $('em_n').value.trim(), bap: $('em_b').value.trim(), grp };
-  // 소속이 바뀌면 기존 직책은 초기화
   if (grp !== m.grp) Object.assign(info, { title: '', exec: false });
 
-  const { error: e1 } = await sb.from('members').update(info).eq('id', id);
+  const { data, error: e1 } = await sb.from('members').update(info).eq('id', id).select();
   if (e1) return toast('저장 실패: ' + e1.message);
+  if (!data || data.length === 0) return toast('권한이 없거나 대상이 없어 저장되지 않았습니다');
 
-  const { error: e2 } = await sb.from('member_contacts').upsert({
-    id, phone: normPhone($('em_p').value)
-  });
+  const { error: e2 } = await sb.from('member_contacts').upsert({ id, phone: normPhone($('em_p').value) });
   if (e2) return toast('연락처 저장 실패: ' + e2.message);
 
   closeM(); toast('저장되었습니다'); loadAll();
-}
-
-async function delMember(id) {
-  if (!isCouncil()) return toast('회장단만 삭제할 수 있습니다');
-  const m = M.find(x => x.id === id);
-  if (!confirm(`${m.name} 회원을 삭제할까요?\n삭제하면 되돌릴 수 없습니다.`)) return;
-  const { error } = await sb.from('members').delete().eq('id', id);
-  if (error) return toast('삭제 실패: ' + error.message);
-  toast('삭제되었습니다'); loadAll();
 }
   const C = isCouncil();
   return `<div class="card"><h3 style="margin:0">${esc(me.name)} ${esc(me.bap)}</h3>
