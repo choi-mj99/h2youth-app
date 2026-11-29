@@ -285,13 +285,31 @@ function vM() {
     <button class="btn g s" style="margin-top:10px" onclick="logout()">로그아웃</button></div>
   ${me.exec ? `<div class="card"><h3 style="margin:0 0 4px">임원 직책 관리</h3>
     <div class="mut">직책을 지정하면 공지·일정·사진을 관리할 수 있습니다.</div>
+${isCouncil() ? `<button class="btn g s" style="margin-top:8px" onclick="exportCSV()">📥 명단 엑셀(CSV) 다운로드</button>` : ''}
     <table>${M.map(m => `<tr><td>${esc(m.name)}<br><span class="mut">${esc(m.bap)} · ${esc(m.grp)}</span><br><span class="mut">📞 ${esc(m.phone || '-')}</span></td>
       <td><select onchange="setRole('${m.id}',this.value)" style="margin:0">
         <option value="">단원</option>
         ${(TITLES[m.grp] || []).map(t => `<option ${t === m.title ? 'selected' : ''}>${t}</option>`).join('')}
       </select></td></tr>`).join('')}</table></div>` : ''}`;
 }
-
+function exportCSV() {
+  if (!isCouncil()) return toast('회장단만 사용할 수 있습니다');
+  const rows = [
+    ['성명', '세례명', '소속', '직책', '연락처'],
+    ...M.map(m => [m.name, m.bap, m.grp, m.title || '정회원', m.phone || ''])
+  ];
+  const csv = '\uFEFF' + rows
+    .map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `청년회_명단_${today()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function isCouncil() {
+  return !!me && me.grp === '연합회' && !!me.exec;
+}
 async function setRole(id, t) {
   const { error } = await sb.from('members').update({ title: t, exec: !!t }).eq('id', id);
   toast(error ? error.message : '직책이 저장되었습니다');
