@@ -4,364 +4,419 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>화곡2동 성당 청년 연합회</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
-:root{--ff:"IBM Plex Sans KR",-apple-system,system-ui,sans-serif;--h:150;--h2:188;--bg:hsl(var(--h) 30% 96%);--glass:hsl(0 0% 100% / .66);--card:hsl(0 0% 100% / .68);--tx:#14201a;--mut:#5b6a62;--bd:hsl(0 0% 100% / .75);--ln:hsl(var(--h) 25% 25% / .12);--pri:hsl(var(--h) 62% 30%);--onp:#fff;--soft:hsl(var(--h) 55% 45% / .13);--sh:0 10px 32px hsl(var(--h) 50% 25% / .13);--grad:linear-gradient(135deg,hsl(var(--h) 62% 40%),hsl(var(--h2) 62% 36%));--m1:hsl(var(--h) 85% 82% / .85);--m2:hsl(var(--h2) 85% 85% / .75);--m3:hsl(var(--h2) 75% 90% / .7);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-[data-season=green]{--h:150;--h2:188}[data-season=violet]{--h:268;--h2:225}[data-season=gold]{--h:38;--h2:10}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:hsl(var(--h) 28% 6%);--glass:hsl(var(--h) 20% 14% / .62);--card:hsl(var(--h) 18% 17% / .62);--tx:#eef3f0;--mut:#a0ada6;--bd:hsl(0 0% 100% / .1);--ln:hsl(0 0% 100% / .09);--pri:hsl(var(--h) 75% 72%);--soft:hsl(var(--h) 60% 60% / .18);--sh:0 10px 32px rgba(0,0,0,.45);--m1:hsl(var(--h) 70% 35% / .55);--m2:hsl(var(--h2) 70% 32% / .5);--m3:hsl(var(--h2) 60% 28% / .45);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:hsl(var(--h) 28% 6%);--glass:hsl(var(--h) 20% 14% / .62);--card:hsl(var(--h) 18% 17% / .62);--tx:#eef3f0;--mut:#a0ada6;--bd:hsl(0 0% 100% / .1);--ln:hsl(0 0% 100% / .09);--pri:hsl(var(--h) 75% 72%);--soft:hsl(var(--h) 60% 60% / .18);--sh:0 10px 32px rgba(0,0,0,.45);--m1:hsl(var(--h) 70% 35% / .55);--m2:hsl(var(--h2) 70% 32% / .5);--m3:hsl(var(--h2) 60% 28% / .45);color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;background:transparent;color:var(--tx);font-family:var(--ff);font-size:14px;line-height:1.5}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 8% 0%,var(--m1),transparent 70%),radial-gradient(55% 35% at 100% 32%,var(--m2),transparent 70%),radial-gradient(60% 40% at 0% 100%,var(--m3),transparent 70%)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:10}
-#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:104px}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid var(--ln);padding:12px 16px;display:flex;align-items:center;gap:8px;z-index:5;transition:padding .3s,box-shadow .3s}
-header h1{font-size:24px;font-weight:700;margin:0;line-height:1.2;letter-spacing:-.02em;transition:font-size .3s cubic-bezier(.3,.8,.3,1)}
-.sea{font-size:12px;font-weight:700;color:var(--pri);margin-top:2px;max-height:20px;overflow:hidden;transition:max-height .3s,opacity .3s,margin .3s}
-header.sc{padding-top:8px;padding-bottom:8px;box-shadow:var(--sh)}
-header.sc h1{font-size:17px}
-header.sc .sea{max-height:0;opacity:0;margin:0}
-header button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;transition:transform .2s;cursor:pointer}
-main{padding:10px 16px 14px}
-main.in>*{animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
-main.in>*:nth-child(2){animation-delay:.05s}main.in>*:nth-child(3){animation-delay:.1s}
-@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
-@keyframes up{from{transform:translateY(100%)}}
-@keyframes fade{from{opacity:0}}
-@keyframes fadeout{to{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}}
-@keyframes down{to{transform:translateY(100%)}}
-#modal.out{animation:fadeout .3s ease forwards}
-#modal.out>div{animation:down .3s cubic-bezier(.4,0,.8,.4) forwards}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
-@keyframes fl{to{transform:translate(50px,70px) scale(1.15)}}
-.card,.item{background:var(--card);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
-.item{display:flex;gap:14px;cursor:pointer;transition:transform .25s cubic-bezier(.3,.9,.3,1.2)}
-.item:active,.btn:active,header button:active,.chip:active{transform:scale(.96)}
-.mut{color:var(--mut);font-size:12px}
-h3{margin:4px 0;font-size:16px;line-height:1.35;letter-spacing:-.01em}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:8px 16px;font:inherit;font-weight:600;white-space:nowrap;transition:transform .2s,background .3s,color .3s;cursor:pointer}
-.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px hsl(var(--h) 60% 35% / .35)}
-.dt{width:50px;height:56px;border-radius:16px;background:var(--grad);color:#ffffffd9;text-align:center;font-size:11px;line-height:1.2;flex:none;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 14px hsl(var(--h) 60% 35% / .3)}
-.dt b{font-size:22px;color:#fff;font-weight:700}
-.bd{flex:1;min-width:0}
-.btn{background:var(--grad);color:#fff;border:0;border-radius:16px;padding:13px 14px;font:inherit;font-weight:700;width:100%;box-shadow:0 8px 18px hsl(var(--h) 60% 35% / .3);transition:transform .2s cubic-bezier(.3,.9,.3,1.2);cursor:pointer}
-.btn.sm{width:auto;padding:7px 12px;font-size:12px;border-radius:12px;box-shadow:none}
-.btn.red{background:linear-gradient(135deg,#f43f5e,#be123c)}
-.btn.gray{background:var(--soft);color:var(--tx);box-shadow:none}
-input,select,textarea{width:100%;padding:12px 14px;margin:4px 0 10px;border:1px solid var(--ln);border-radius:14px;background:hsl(0 0% 100% / .5);color:var(--tx);font:inherit;transition:border-color .2s,box-shadow .2s}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) textarea{background:hsl(0 0% 100% / .07)}}
-:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:hsl(0 0% 100% / .07)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px var(--soft)}
-label{font-size:12px;font-weight:700;color:var(--mut)}
-:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:var(--glass);backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--bd);border-radius:28px;box-shadow:var(--sh);display:grid;grid-template-columns:repeat(5,1fr);padding:6px;z-index:8}
-nav button{background:none;border:0;border-radius:22px;color:var(--mut);font:inherit;font-size:10.5px;font-weight:700;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .3s,color .3s,transform .25s cubic-bezier(.3,.9,.3,1.3);cursor:pointer}
-nav button.on{background:var(--soft);color:var(--pri)}
-nav button:active{transform:scale(.9)}
-nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,.9,.3,1.5)}
-nav button.on svg{transform:translateY(-1px) scale(1.12)}
-.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--pri);background:var(--soft);border-radius:99px;padding:2px 10px;margin-right:4px}
-.tag.pin{background:var(--grad);color:#fff}
-.opt{position:relative;border:1px solid var(--ln);border-radius:16px;padding:12px;margin-top:8px;overflow:hidden;background:hsl(0 0% 100% / .25)}
-.opt.me{border-color:var(--pri)}
-.bar{position:absolute;left:0;top:0;bottom:0;background:var(--soft);z-index:0}
-.opt>*{position:relative;z-index:1}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-a{color:var(--pri);font-weight:700;word-break:break-all}
-.gph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.gph.ph{display:flex;align-items:center;justify-content:center;font-size:56px;background:var(--grad)}
-#modal,#lock{position:fixed;inset:0;z-index:20}
-#modal{background:rgba(10,18,14,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center;animation:fade .3s}
-#modal>div{background:var(--glass);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--bd);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:up .45s cubic-bezier(.2,.9,.3,1.05);overscroll-behavior:contain}
-#modal>div::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:var(--ln);margin:-10px auto 14px}
-#lock{background:var(--bg);overflow:auto;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;align-items:center}
-#lock::before,#lock::after{content:"";position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(70px);z-index:-1;animation:fl 12s ease-in-out infinite alternate}
-#lock::before{background:var(--m1);top:-90px;left:-100px}
-#lock::after{background:var(--m2);bottom:-100px;right:-110px;animation-delay:-6s;animation-direction:alternate-reverse}
-#lock>div{width:100%;max-width:380px;background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--bd);border-radius:30px;padding:26px 22px;box-shadow:var(--sh);animation:pop .7s cubic-bezier(.2,.9,.3,1.1) both}
-.cross{width:26px;height:36px;position:relative;margin:0 0 16px;filter:drop-shadow(0 4px 8px hsl(var(--h) 60% 35% / .35))}
-.cross::before,.cross::after{content:"";position:absolute;background:var(--grad);border-radius:3px}
-.cross::before{left:10px;top:0;width:6px;height:36px}
-.cross::after{left:0;top:9px;width:26px;height:6px}
-.lt{font-size:30px;font-weight:700;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em}
-#th2{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}
-#toast{position:fixed;bottom:104px;left:50%;transform:translate(-50%,12px);background:rgba(20,28,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:600;opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:30}
+:root{--pri:#2f6b4f;--bg:#f3f6f4;--card:#fff;--tx:#14201a;--mut:#5b6a62;--ln:#dfe6e2;--soft:#e4efe9;--danger:#be123c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1612;--card:#17221c;--tx:#eef3f0;--mut:#a0ada6;--ln:#2a3a31;--soft:#1f3429;--pri:#8fd1b0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans KR",-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.5;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px}
 .hide{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;background:var(--bg);padding:14px 14px 8px;z-index:5;border-bottom:1px solid var(--ln)}
+header.wrap{max-width:480px;margin:0 auto}
+h1{font-size:18px;margin:0}
+h3{margin:4px 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:10px 0}
+.btn{display:block;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;width:100%;cursor:pointer;margin-top:8px;text-align:center}
+.btn.g{background:var(--soft);color:var(--tx)}
+.btn.r{background:var(--danger)}
+.btn.s{display:inline-block;width:auto;padding:6px 10px;font-size:12px;margin-top:0}
+input,select,textarea{width:100%;padding:11px 12px;margin:4px 0 8px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+label{font-size:12px;color:var(--mut);font-weight:700}
+.mut{color:var(--mut);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--pri);background:var(--soft);border-radius:99px;padding:2px 9px;margin-right:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 14px;font:inherit;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:transparent}
+a{color:var(--pri);font-weight:700;word-break:break-all}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--ln);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:8}
+nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;line-height:1.3}
+nav button.on{color:var(--pri)}
+.opt{position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:6px;cursor:pointer}
+.opt.me{border-color:var(--pri)}
+.opt>*{position:relative}
+.bar{position:absolute!important;left:0;top:0;bottom:0;background:var(--soft)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal>div{background:var(--card);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(20,28,24,.85);color:#fff;padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;white-space:nowrap}
+#auth{max-width:380px;margin:60px auto;padding:0 16px}
 </style>
 </head>
 <body>
-<div id="lock"><button class="chip" id="th2" onclick="cycleTheme()" aria-label="테마 전환">🌓</button><div>
- <div class="cross"></div><h2 class="lt">화곡2동 성당<br>청년 연합회</h2>
- <p class="mut" id="ls" style="margin:0 0 12px">로그인하거나 처음이시면 회원가입을 해 주세요.</p>
- <div id="au">
-  <div class="row" style="margin-bottom:10px"><button type="button" class="chip on" id="tl" onclick="authTab(0)" style="flex:1">로그인</button><button type="button" class="chip" id="tr" onclick="authTab(1)" style="flex:1">회원가입</button></div>
-  <form id="lf" onsubmit="login(event)">
-   <label>아이디</label><input id="li" required autocomplete="username" placeholder="hong 또는 1">
-   <label>비밀번호</label><input id="lp" type="password" required autocomplete="current-password" placeholder="1234">
-   <button type="submit" class="btn">로그인</button>
-   <button type="button" class="btn gray" style="margin-top:8px" onclick="quickDemo()">체험 계정으로 바로 둘러보기</button>
-  </form>
-  <form id="rf" class="hide" onsubmit="reg(event)">
-   <label>아이디 (영문·숫자·_ 3~20자)</label><input id="ri" required pattern="[A-Za-z0-9_]{3,20}" placeholder="예: user1">
-   <label>비밀번호 (4자 이상)</label><input id="rw" type="password" minlength="4" required placeholder="4자 이상 입력">
-   <div class="row"><div><label>성명</label><input id="rn" required placeholder="홍길동"></div><div><label>세례명</label><input id="rb" required placeholder="프란치스코"></div></div>
-   <label>소속</label><select id="rg"><option>연합회</option><option>성가대</option><option>전례부</option><option>성서모임</option></select>
-   <label>휴대폰번호 (필수)</label><input id="rp" type="tel" required placeholder="010-0000-0000">
-   <button type="submit" class="btn">가입하고 입장</button>
-  </form>
- </div>
-</div></div>
 
-<div id="app">
- <header id="hd"><button id="bk" class="hide" onclick="go('n')" aria-label="뒤로">‹</button><div style="flex:1;min-width:0"><h1 id="ht">화곡2동 성당 청년 연합회</h1><div class="sea" id="sea"></div></div><button id="th" onclick="cycleTheme()" aria-label="테마 전환">🌓</button><button onclick="go('m')" id="hu">내 정보</button></header>
- <main id="main"></main>
- <nav><button id="t-n" onclick="go('n')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2a2 2 0 002 2h1l5 4V5L7 9H6a2 2 0 00-2 2zM16 9a4 4 0 010 6"/></svg>공지</button><button id="t-e" onclick="go('e')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정</button><button id="t-g" onclick="go('g')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 010 6M18 15c2 .6 3 2.2 3 5"/></svg>단체</button><button id="t-p" onclick="go('p')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>투표</button><button id="t-m" onclick="go('m')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>내 정보</button></nav>
+<div id="auth" class="hide">
+  <h2 style="font-size:24px;margin:0 0 14px">화곡2동 성당<br>청년 연합회</h2>
+  <div class="card">
+    <div style="display:flex;gap:6px">
+      <button class="chip on" id="tl" onclick="authTab(0)" style="flex:1">로그인</button>
+      <button class="chip" id="tr" onclick="authTab(1)" style="flex:1">회원가입</button>
+    </div>
+    <form id="lf" onsubmit="login(event)">
+      <label>이메일</label><input id="le" type="email" required>
+      <label>비밀번호</label><input id="lp" type="password" minlength="6" required>
+      <button class="btn">로그인</button>
+    </form>
+    <form id="rf" class="hide" onsubmit="signup(event)">
+      <label>이메일</label><input id="re" type="email" required>
+      <label>비밀번호 (6자 이상)</label><input id="rp" type="password" minlength="6" required>
+      <label>성명</label><input id="rn" required>
+      <label>세례명</label><input id="rb" required>
+      <label>소속</label>
+      <select id="rg"><option>연합회</option><option>성가대</option><option>전례부</option><option>성서모임</option></select>
+      <label>휴대폰번호</label><input id="rph" type="tel" required>
+      <button class="btn">가입하고 입장</button>
+    </form>
+  </div>
 </div>
+
+<div id="app" class="hide">
+  <header class="wrap"><h1 id="ht">화곡2동 성당 청년 연합회</h1></header>
+  <main id="main" class="wrap"></main>
+  <nav>
+    <button data-t="n" class="on" onclick="go('n')">📢<br>공지</button>
+    <button data-t="e" onclick="go('e')">📅<br>일정</button>
+    <button data-t="g" onclick="go('g')">👥<br>단체</button>
+    <button data-t="p" onclick="go('p')">🗳️<br>투표</button>
+    <button data-t="m" onclick="go('m')">👤<br>내 정보</button>
+  </nav>
+</div>
+
 <div id="modal" onclick="if(event.target===this)closeM()"><div id="mbox"></div></div>
 <div id="toast"></div>
-<input type="file" id="gfile" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0" onchange="upPhoto(this)">
+<input type="file" id="gf" accept="image/*" class="hide" onchange="upPhoto(this)">
 
 <script>
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
-const CATS=['전체','행사','전례','모임','일반'];
-const GROUPS=[
- ['👑','청년 연합회 회장단','총괄 기획 · 연합회장','매월 첫째 주 주일 미사 후','연간 행사 기획과 분과 간 소통을 맡는 임원진 모임입니다.'],
- ['📖','청년 전례단','독서·해설 봉사','매주 주일 오후 6시 30분','청년미사의 독서, 보편지향기도, 해설을 담당합니다.'],
- ['🎵','그향가득 청년 성가대','성가 찬양','매주 주일 오후 5시','주일 청년미사와 축일 전례를 성가로 풍성하게 합니다.'],
- ['🔥','청년 성서모임','말씀 나눔','매주 목요일 저녁 8시','복음 그룹 공부로 말씀을 묵상하고 신앙을 나눕니다.']
+/* ===== 여기만 본인 Supabase 값으로 바꾸세요 ===== */
+const SB_URL = 'https://YOUR-PROJECT.supabase.co';
+const SB_KEY = 'YOUR-ANON-KEY';
+/* ============================================== */
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const CATS = ['전체','행사','전례','모임','일반'];
+const TITLES = {'연합회':['회장','부회장','총무','기획부장'],'성가대':['단장','부단장','총무'],'전례부':['부장','차장'],'성서모임':['대표','부대표']};
+const GROUPS = [
+  ['👑','청년 연합회 회장단','총괄 기획 · 연합회장','매월 첫째 주 주일 미사 후','연간 행사 기획과 분과 간 소통을 맡는 임원진 모임입니다.'],
+  ['📖','청년 전례단','독서·해설 봉사','매주 주일 오후 6시 30분','청년미사의 독서, 보편지향기도, 해설을 담당합니다.'],
+  ['🎵','그향가득 청년 성가대','성가 찬양','매주 주일 오후 5시','주일 청년미사와 축일 전례를 성가로 풍성하게 합니다.'],
+  ['🔥','청년 성서모임','말씀 나눔','매주 목요일 저녁 8시','복음 그룹 공부로 말씀을 묵상하고 신앙을 나눕니다.']
 ];
-const FONTS=[
- ['IBM Plex Sans KR','IBM+Plex+Sans+KR:wght@400;500;700','IBM Plex Sans (기본)'],
- ['Gowun Dodum','Gowun+Dodum','고운돋움'],
- ['Nanum Gothic','Nanum+Gothic:wght@400;700','나눔고딕'],
- ['Nanum Myeongjo','Nanum+Myeongjo:wght@400;700','나눔명조'],
- ['Jua','Jua','주아']];
-let uid='u_hong',me=null,M=[],N=[],E=[],V={},G={},cat='전체',tab='n',q='',gf='전체',tx=0,ty=0,raf=0,PI=0;
-const name=id=>{const u=M.find(m=>m.uid===id);return u?`${u.name}(${u.bap})`:'알 수 없음'};
-const label=u=>`${u.name} ${u.bap}${u.title?` · ${u.grp} ${u.title}`:''}`.trim();
-const TITLES={'연합회':['회장','부회장','총무','기획부장'],'성가대':['단장','부단장','총무'],'전례부':['부장','차장'],'성서모임':['대표','부대표']};
-const today=()=>new Date().toLocaleDateString('sv-SE');
-const closed=p=>!!p.end&&today()>p.end;
 
-/* 저장소 및 메모리 백업 */
-const STORE_KEY='hg2_youth_db_v4';
-let memStore={};
-function getStore(k){try{const v=localStorage.getItem(k);return v!==null?v:memStore[k]||null}catch(e){return memStore[k]||null}}
-function setStore(k,v){memStore[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+let me = null, M = [], N = [], E = [], V = [], G = {}, cat = '전체', tab = 'n', PI = 0, subscribed = false;
 
-function saveDB(){
- setStore(STORE_KEY,JSON.stringify({M,N,E,V,G}));
+const today = () => new Date().toLocaleDateString('sv-SE');
+const closed = p => !!p?.end && today() > p.end;
+const dday = d => { const k = Math.round((new Date(d) - new Date(today())) / 864e5); return k === 0 ? 'D-Day' : k > 0 ? 'D-' + k : '지남'; };
+const nameOf = id => { const u = M.find(m => m.id === id); return u ? `${u.name}(${u.bap})` : '알 수 없음'; };
+const labelOf = u => `${u.name} ${u.bap}${u.title ? ` · ${u.grp} ${u.title}` : ''}`;
+const voteTotal = n => V.filter(v => v.notice_id === n.id).length;
+const myVote = n => V.find(v => v.notice_id === n.id && v.user_uid === me.id)?.option_idx;
+
+function toast(t) {
+  const e = $('toast'); e.textContent = t; e.style.opacity = 1;
+  clearTimeout(e._t); e._t = setTimeout(() => e.style.opacity = 0, 2400);
 }
-function hashPw(id,pw){
- const s='hg2:'+id+':'+pw;
- let h=2166136261;
- for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
- return'f:'+(h>>>0).toString(16);
+
+/* ===== 인증 ===== */
+function authTab(i) {
+  $('lf').classList.toggle('hide', !!i); $('rf').classList.toggle('hide', !i);
+  $('tl').classList.toggle('on', !i); $('tr').classList.toggle('on', !!i);
 }
-function initSeedData(){
- let saved=null;
- try{const raw=getStore(STORE_KEY);if(raw)saved=JSON.parse(raw)}catch(e){}
- if(saved && saved.M && saved.N){
-  M=saved.M;N=saved.N;E=saved.E||[];V=saved.V||{};G=saved.G||{};
-  return;
- }
- M=[
-  {id:'hong',uid:'u_hong',h:hashPw('hong','1234'),name:'홍길동',bap:'프란치스코',grp:'연합회',title:'회장',phone:'010-1234-5678',exec:true,admin:true},
-  {id:'kim',uid:'u_kim',h:hashPw('kim','1234'),name:'김민지',bap:'체칠리아',grp:'성가대',title:'단장',phone:'010-2345-6789',exec:true,admin:false},
-  {id:'lee',uid:'u_lee',h:hashPw('lee','1234'),name:'이준호',bap:'베드로',grp:'전례부',title:'',phone:'010-3456-7890',exec:false,admin:false}
- ];
- const dStr=today().replace(/-/g,'.');
- const futureDate=new Date(Date.now()+864e5*6).toLocaleDateString('sv-SE');
- const futureDate2=new Date(Date.now()+864e5*13).toLocaleDateString('sv-SE');
- N=[
-  {
-   id:'n1',ts:Date.now()-10000,cat:'행사',title:'2026 청년 연합회 대림 피정 및 송년회 안내',
-   body:'찬미예수님!\n다가오는 대림 시기를 맞아 청년 연합회 피정 및 송년 친교의 밤을 준비했습니다.\n\n- 일시: 다음 주 토요일 오후 4시\n- 장소: 화곡2동 성당 소강당\n\n원활한 식사 준비를 위해 아래 투표에 꼭 참여해 주세요!',
-   by:'홍길동 프란치스코 · 연합회 회장',date:dStr,pin:true,
-   poll:{q:'송년 피정 참석 여부를 선택해 주세요',o:[{t:'피정 + 저녁 식사 모두 참석',v:[]},{t:'저녁 식사만 참석',v:[]},{t:'아쉽지만 불참',v:[]}],end:futureDate}
-  },
-  {
-   id:'n2',ts:Date.now()-50000,cat:'전례',title:'주일 저녁 청년미사 전례 봉사자 모집',
-   body:'주일 오후 7시 청년미사를 함께 만들어갈 독서자 및 해설자를 모집합니다.\n처음 해보시는 분들도 전례부에서 친절히 안내해 드립니다.\n문의: 전례부장 또는 연합회 임원진',
-   by:'홍길동 프란치스코 · 연합회 회장',date:dStr,pin:false,poll:null
+function showAuth() { $('auth').classList.remove('hide'); $('app').classList.add('hide'); }
+function showApp() { $('auth').classList.add('hide'); $('app').classList.remove('hide'); }
+
+async function login(e) {
+  e.preventDefault();
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('le').value.trim(), password: $('lp').value });
+  if (error) return toast('로그인 실패: ' + error.message);
+  await enter(data.user.id);
+}
+
+async function signup(e) {
+  e.preventDefault();
+  const { data, error } = await sb.auth.signUp({ email: $('re').value.trim(), password: $('rp').value });
+  if (error) return toast('가입 실패: ' + error.message);
+  if (!data.session) return toast('이메일 인증이 켜져 있습니다. Supabase 설정에서 끄고 다시 시도해 주세요');
+  const u = data.user;
+  const { error: e2 } = await sb.from('members').insert({
+    id: u.id, name: $('rn').value.trim(), bap: $('rb').value.trim(),
+    grp: $('rg').value, phone: $('rph').value.trim(), title: '', exec: false
+  });
+  if (e2) return toast('회원 정보 저장 실패: ' + e2.message);
+  await enter(u.id);
+  toast('가입되었습니다. 환영합니다!');
+}
+
+async function logout() { await sb.auth.signOut(); location.reload(); }
+
+async function enter(uid) {
+  await loadAll();
+  me = M.find(m => m.id === uid);
+  if (!me) { toast('회원 정보가 없습니다. 가입을 다시 진행해 주세요'); await sb.auth.signOut(); return showAuth(); }
+  showApp(); subscribe(); go('n');
+}
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) await enter(session.user.id); else showAuth();
+}
+
+/* ===== 데이터 ===== */
+async function loadAll() {
+  const [m, n, e, v, g] = await Promise.all([
+    sb.from('members').select('*'),
+    sb.from('notices').select('*').order('ts', { ascending: false }),
+    sb.from('events').select('*').order('date'),
+    sb.from('votes').select('*'),
+    sb.from('group_photos').select('*')
+  ]);
+  const err = [m, n, e, v, g].find(r => r.error);
+  if (err) toast('데이터 오류: ' + err.error.message);
+  M = m.data || []; N = n.data || []; E = e.data || []; V = v.data || [];
+  G = {}; (g.data || []).forEach(r => G[r.idx] = r.photo);
+  if (me) me = M.find(x => x.id === me.id) || me;
+  render();
+}
+
+function subscribe() {
+  if (subscribed) return; subscribed = true;
+  sb.channel('youth-app').on('postgres_changes', { event: '*', schema: 'public' }, () => loadAll()).subscribe();
+}
+
+/* ===== 화면 ===== */
+function go(t) {
+  tab = t;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('ht').textContent = { n: '화곡2동 성당 청년 연합회', e: '일정', g: '단체소개', p: '투표', m: '내 정보' }[t];
+  render(); scrollTo(0, 0);
+}
+function render() {
+  if (!me) return;
+  $('main').innerHTML = { n: vN, e: vE, g: vG, p: vP, m: vM }[tab]();
+}
+
+function vN() {
+  const L = N.filter(n => cat === '전체' || n.cat === cat).sort((a, b) => (b.pin - a.pin) || (b.ts - a.ts));
+  return `<div class="chips">${CATS.map(c => `<button class="chip ${c === cat ? 'on' : ''}" onclick="cat='${c}';render()">${c}</button>`).join('')}</div>
+  ${me.exec ? `<button class="btn" onclick="newNotice()">공지 작성</button>` : ''}
+  ${L.map(n => `<div class="card" style="cursor:pointer" onclick="detail('${n.id}')">
+    <span class="tag">${esc(n.cat)}</span>${n.pin ? '<span class="tag">고정</span>' : ''}
+    <h3 style="margin:6px 0 2px">${esc(n.title)}</h3>
+    <div class="mut">${esc(n.body).slice(0, 60)}${n.body.length > 60 ? '…' : ''}</div>
+    <div class="mut">${esc(n.by_name)} · ${esc(n.date)}${n.poll ? ` · 투표 ${voteTotal(n)}명` : ''}</div>
+  </div>`).join('') || '<p class="mut" style="text-align:center;padding:40px">등록된 공지가 없습니다.</p>'}`;
+}
+
+function vE() {
+  const L = [...E].sort((a, b) => a.date.localeCompare(b.date));
+  const row = e => `<div class="card" style="display:flex;gap:12px">
+    <div style="text-align:center;min-width:48px"><b style="font-size:22px">${esc(e.date.slice(8, 10))}</b><div class="mut">${esc(e.date.slice(5, 7))}월</div></div>
+    <div style="flex:1"><span class="tag">${dday(e.date)}</span><h3 style="margin:4px 0">${esc(e.title)}</h3>
+    ${e.place ? `<div class="mut">📍 <a href="https://map.kakao.com/link/search/${encodeURIComponent(e.place)}" target="_blank" rel="noopener">${esc(e.place)}</a></div>` : ''}
+    ${me.exec ? `<button class="btn r s" onclick="delEvent('${e.id}')">삭제</button>` : ''}</div></div>`;
+  return (me.exec ? `<button class="btn" onclick="newEvent()">일정 등록</button>` : '') +
+    (L.map(row).join('') || '<p class="mut" style="text-align:center;padding:30px">등록된 일정이 없습니다.</p>');
+}
+
+function vG() {
+  return GROUPS.map((g, i) => {
+    const p = G[i];
+    return `<div class="card" style="padding:0;overflow:hidden">
+      ${p ? `<img src="${p}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover">`
+          : `<div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--soft)">${g[0]}</div>`}
+      <div style="padding:14px"><h3 style="margin:0">${g[1]}</h3><div class="mut">${g[2]}</div><p>${g[4]}</p><span class="tag">${g[3]}</span>
+      ${me.exec ? `<div style="margin-top:8px;display:flex;gap:6px"><button class="btn g s" onclick="PI=${i};$('gf').click()">${p ? '사진 변경' : '사진 등록'}</button>${p ? `<button class="btn r s" onclick="delPhoto(${i})">사진 삭제</button>` : ''}</div>` : ''}
+      </div></div>`;
+  }).join('');
+}
+
+function vP() {
+  const L = N.filter(n => n.poll);
+  return L.map(n => `<div class="mut" style="margin-top:10px">${esc(n.title)}</div>${pollHtml(n)}`).join('')
+    || '<p class="mut" style="text-align:center;padding:40px">진행 중인 투표가 없습니다.</p>';
+}
+
+function pollHtml(n) {
+  const p = n.poll, tot = voteTotal(n), cl = closed(p), mine = myVote(n);
+  return `<div class="card" style="margin:8px 0 0">
+    <span class="tag">${cl ? '마감' : '실명 투표'}${p.end && !cl ? ' · ~' + esc(p.end) : ''}</span>
+    <h3 style="margin:6px 0">${esc(p.q)}</h3><div class="mut">총 ${tot}명 참여</div>
+    ${p.o.map((o, i) => {
+      const vs = V.filter(v => v.notice_id === n.id && v.option_idx === i);
+      const pc = tot ? Math.round(vs.length / tot * 100) : 0;
+      return `<div class="opt ${mine === i ? 'me' : ''}" onclick="vote('${n.id}',${i})">
+        <div class="bar" style="width:${pc}%"></div>
+        <div style="display:flex;justify-content:space-between"><b>${mine === i ? '●' : '○'} ${esc(o.t)}</b><span class="mut">${pc}% (${vs.length})</span></div>
+        <div class="mut">${vs.map(v => esc(nameOf(v.user_uid))).join(', ') || '참여자 없음'}</div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+async function vote(nid, i) {
+  const n = N.find(x => x.id === nid);
+  if (closed(n.poll)) return toast('마감된 투표입니다');
+  const { error } = await sb.from('votes').upsert({ user_uid: me.id, notice_id: nid, option_idx: i });
+  if (error) return toast('투표 실패: ' + error.message);
+  toast('투표가 반영되었습니다');
+  await loadAll();
+  if ($('modal').style.display === 'flex') detail(nid);
+}
+
+function vM() {
+  return `<div class="card"><h3 style="margin:0">${esc(me.name)} ${esc(me.bap)}</h3>
+    <div class="mut">${esc(me.grp)}${me.title ? ' · ' + esc(me.title) : ''} · ${me.exec ? '임원진' : '정회원'}</div>
+    <div class="mut">연락처: ${esc(me.phone || '-')}</div>
+    <button class="btn g s" style="margin-top:10px" onclick="logout()">로그아웃</button></div>
+  ${me.exec ? `<div class="card"><h3 style="margin:0 0 4px">임원 직책 관리</h3>
+    <div class="mut">직책을 지정하면 공지·일정·사진을 관리할 수 있습니다.</div>
+    <table>${M.map(m => `<tr><td>${esc(m.name)}<br><span class="mut">${esc(m.bap)} · ${esc(m.grp)}</span></td>
+      <td><select onchange="setRole('${m.id}',this.value)" style="margin:0">
+        <option value="">정회원</option>
+        ${(TITLES[m.grp] || []).map(t => `<option ${t === m.title ? 'selected' : ''}>${t}</option>`).join('')}
+      </select></td></tr>`).join('')}</table></div>` : ''}`;
+}
+
+async function setRole(id, t) {
+  const { error } = await sb.from('members').update({ title: t, exec: !!t }).eq('id', id);
+  toast(error ? error.message : '직책이 저장되었습니다');
+  loadAll();
+}
+
+/* ===== 모달 ===== */
+function openM(h) { $('mbox').innerHTML = h; $('modal').style.display = 'flex'; }
+function closeM() { $('modal').style.display = 'none'; }
+
+function detail(id) {
+  const n = N.find(x => x.id === id); if (!n) return;
+  openM(`<span class="tag">${esc(n.cat)}</span><h3 style="margin:6px 0">${esc(n.title)}</h3>
+    <div class="mut">${esc(n.by_name)} · ${esc(n.date)}</div>
+    <p style="white-space:pre-wrap;line-height:1.6">${link(n.body)}</p>
+    ${n.poll ? pollHtml(n) : ''}
+    ${me.exec ? `<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn g s" onclick="patch('${n.id}',{pin:${!n.pin}})">${n.pin ? '고정 해제' : '상단 고정'}</button>
+      <button class="btn g s" onclick="editNotice('${n.id}')">수정</button>
+      <button class="btn r s" onclick="delNotice('${n.id}')">삭제</button></div>` : ''}
+    <button class="btn g" onclick="closeM()">닫기</button>`);
+}
+
+function newNotice() {
+  openM(`<h3>새 공지 / 투표</h3><form onsubmit="addNotice(event)">
+    <label>분류</label><select id="nc">${CATS.slice(1).map(c => `<option>${c}</option>`).join('')}</select>
+    <label>제목</label><input id="nt" required>
+    <label>내용 (링크는 자동 연결)</label><textarea id="nb" rows="4" required></textarea>
+    <label><input type="checkbox" id="np" style="width:auto" onchange="$('pf').classList.toggle('hide',!this.checked)"> 투표 첨부</label>
+    <div id="pf" class="hide">
+      <label>투표 질문</label><input id="pq">
+      <label>마감일 (선택)</label><input id="pd" type="date">
+      <input id="p1" placeholder="항목 1"><input id="p2" placeholder="항목 2"><input id="p3" placeholder="항목 3 (선택)">
+    </div>
+    <button class="btn">게시하기</button></form>
+    <button class="btn g" onclick="closeM()">취소</button>`);
+}
+
+async function addNotice(e) {
+  e.preventDefault();
+  let poll = null;
+  if ($('np').checked) {
+    const o = ['p1', 'p2', 'p3'].map(k => $(k).value.trim()).filter(Boolean).map(t => ({ t }));
+    if (o.length < 2) return toast('투표 항목을 2개 이상 입력해 주세요');
+    poll = { q: $('pq').value.trim() || '의견을 선택해 주세요', o, end: $('pd').value || null };
   }
- ];
- E=[
-  {id:'e1',date:futureDate,title:'청년 연합회 대림 피정',place:'화곡2동 성당'},
-  {id:'e2',date:futureDate2,title:'주일 청년미사 및 성가대 특송',place:'서울 강서구 까치산로 10길 48'}
- ];
- V={'u_hong':{'n1':0},'u_kim':{'n1':0},'u_lee':{'n1':1}};
- G={};
- saveDB();
+  const ts = Date.now();
+  const { error } = await sb.from('notices').insert({
+    id: 'n' + ts, ts, cat: $('nc').value, title: $('nt').value.trim(), body: $('nb').value.trim(),
+    by_name: labelOf(me), date: today().replace(/-/g, '.'), pin: false, poll
+  });
+  if (error) return toast('등록 실패: ' + error.message);
+  closeM(); toast('공지가 등록되었습니다'); loadAll();
 }
 
-/* 테마 · 글꼴 */
-const TI={auto:'🌓',light:'☀️',dark:'🌙'};
-let TH=getStore('th')||'auto',FN=+getStore('fn')||0;
-function setTheme(t){TH=t;setStore('th',t);
- if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
- ['th','th2'].forEach(k=>{if($(k))$(k).textContent=TI[t]});if(tab==='m'&&me)render()}
-function cycleTheme(){setTheme({auto:'light',light:'dark',dark:'auto'}[TH]);toast({auto:'자동 (기기 설정 따름)',light:'화이트 모드',dark:'다크 모드'}[TH])}
-function setFont(i){FN=FONTS[+i]?+i:0;setStore('fn',String(FN));
- const f=FONTS[FN];
- if(FN&&!$('fl'+FN)){const l=document.createElement('link');l.id='fl'+FN;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[1]+'&display=swap';document.head.appendChild(l)}
- document.documentElement.style.setProperty('--ff','"'+f[0]+'",-apple-system,system-ui,sans-serif')}
-
-function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{applyVotes();sync();render()})}
-function applyVotes(){
- N.forEach(n=>n.poll&&n.poll.o.forEach(o=>o.v=[]));
- Object.entries(V).forEach(([u,mp])=>Object.entries(mp).forEach(([nid,i])=>{const n=N.find(x=>x.id===nid);if(n&&n.poll&&n.poll.o[i])n.poll.o[i].v.push(u)}));
+function editNotice(id) {
+  const n = N.find(x => x.id === id);
+  openM(`<h3>공지 수정</h3>
+    <select id="ec">${CATS.slice(1).map(c => `<option ${c === n.cat ? 'selected' : ''}>${c}</option>`).join('')}</select>
+    <input id="et" value="${esc(n.title)}">
+    <textarea id="eb" rows="6">${esc(n.body)}</textarea>
+    <button class="btn" onclick="patch('${id}',{cat:$('ec').value,title:$('et').value.trim(),body:$('eb').value.trim()})">저장</button>
+    <button class="btn g" onclick="closeM()">취소</button>`);
 }
-let SID=getStore('sid');
-function setSid(v){SID=v;setStore('sid',v)}
 
-function sync(){
- const a=M.find(m=>m.id===SID);
- if(SID==='__admin'){me={id:'__admin',uid:'u_admin',name:'관리자',bap:'',grp:'관리자',title:'',phone:'-',exec:true,admin:true};uid='u_admin'}
- else if(a){me={...a,exec:!!a.title||!!a.exec,admin:!!a.admin};uid=a.uid||('u_'+a.id)}
- else me=null;
- if(me)$('hu').textContent=me.name;
- $('lock').classList.toggle('hide',!!me);
- $('au').classList.toggle('hide',!!me);
- $('ls').textContent=me?'':'로그인하거나 처음이시면 회원가입을 해 주세요.';
+async function patch(id, f) {
+  const { error } = await sb.from('notices').update(f).eq('id', id);
+  if (error) toast(error.message); else toast('저장되었습니다');
+  closeM(); loadAll();
 }
-function authTab(i){$('lf').classList.toggle('hide',!!i);$('rf').classList.toggle('hide',!i);$('tl').classList.toggle('on',!i);$('tr').classList.toggle('on',!!i)}
-function quickDemo(){setSid('hong');go('n');refresh();toast('체험 계정(홍길동 회장)으로 입장했습니다')}
-function login(e){
- e.preventDefault();
- const id=$('li').value.trim(),pw=$('lp').value;
- if(id==='1'&&pw==='1234'){setSid('__admin');go('n');refresh();toast('관리자 모드로 입장했습니다');return}
- const a=M.find(m=>m.id===id);
- if(!a||a.h!==hashPw(id,pw)){toast('아이디 또는 비밀번호가 일치하지 않습니다 (테스트: hong / 1234)');return}
- setSid(id);go('n');refresh();toast(`찬미예수님! ${a.name}님 환영합니다`);
+
+async function delNotice(id) {
+  if (!confirm('이 공지를 삭제할까요?')) return;
+  const { error } = await sb.from('notices').delete().eq('id', id);
+  if (error) toast(error.message);
+  closeM(); loadAll();
 }
-function reg(e){
- e.preventDefault();
- const id=$('ri').value.trim();
- if(id==='1'){toast('사용할 수 없는 아이디입니다');return}
- if(M.some(m=>m.id===id)){toast('이미 사용 중인 아이디입니다');return}
- const newUid='u_'+id+'_'+Date.now();
- const userObj={
-  id,uid:newUid,h:hashPw(id,$('rw').value),
-  name:$('rn').value.trim(),bap:$('rb').value.trim(),
-  grp:$('rg').value,phone:$('rp').value.trim(),
-  title:'',exec:false,admin:false,ts:Date.now()
- };
- M.push(userObj);
- saveDB();
- setSid(id);go('n');refresh();toast('가입되었습니다. 환영합니다!');
+
+function newEvent() {
+  openM(`<h3>일정 등록</h3><form onsubmit="addEvent(event)">
+    <label>날짜</label><input id="ed" type="date" required>
+    <label>제목</label><input id="ei" required>
+    <label>장소 (카카오맵으로 열려요)</label><input id="ep">
+    <button class="btn">등록</button></form>
+    <button class="btn g" onclick="closeM()">취소</button>`);
 }
-function logout(){setSid('');$('lf').reset();sync()}
 
-function go(t){tab=t;['n','e','g','p','m'].forEach(k=>$('t-'+k).classList.toggle('on',k===t));$('bk').classList.toggle('hide',t==='n');$('ht').textContent={n:'화곡2동 성당 청년 연합회',e:'일정',g:'단체소개',p:'투표함',m:'마이페이지'}[t];render();scrollTo(0,0);const mn=$('main');mn.classList.remove('in');void mn.offsetWidth;mn.classList.add('in')}
-function render(){if(!me)return;$('main').innerHTML={n:vN,e:vE,g:vG,p:vP,m:vM}[tab]()}
-function link(t){return esc(t).replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/g,u=>`<a href="${u.startsWith('http')?u:'https://'+u}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${u}</a>`)}
+async function addEvent(e) {
+  e.preventDefault();
+  const { error } = await sb.from('events').insert({
+    id: 'e' + Date.now(), date: $('ed').value, title: $('ei').value.trim(), place: $('ep').value.trim()
+  });
+  if (error) return toast(error.message);
+  closeM(); toast('일정이 등록되었습니다'); loadAll();
+}
 
-function vN(){
- const L=N.filter(n=>cat==='전체'||n.cat===cat).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.ts||0)-(a.ts||0));
- return `<div class="chips">${CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}</div>
- ${me.exec?`<button class="btn" style="margin-bottom:12px" onclick="newNotice()">공지 작성</button>`:''}
- <div ontouchstart="tx=event.changedTouches[0].screenX;ty=event.changedTouches[0].screenY" ontouchend="swipe(event)" style="min-height:50vh">
- ${L.length?L.map(n=>`<div class="item" onclick="detail('${n.id}')"><div class="dt"><b>${esc(n.date.slice(8,10))}</b>${esc(n.date.slice(5,7))}월</div><div class="bd"><span class="tag">${esc(n.cat)}</span>${n.pin?'<span class="tag pin">고정</span>':''}<h3>${esc(n.title)}</h3><div class="mut">${esc(n.body).slice(0,70)}${n.body.length>70?'…':''}</div><div class="mut" style="margin-top:4px">${esc(n.by)}${n.poll?` · 투표 ${n.poll.o.reduce((s,o)=>s+o.v.length,0)}명 참여`:''}</div></div></div>`).join(''):'<p class="mut" style="text-align:center;padding:40px">등록된 공지가 없습니다.</p>'}
- </div>`}
-function swipe(e){const dx=e.changedTouches[0].screenX-tx,dy=e.changedTouches[0].screenY-ty;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){const i=CATS.indexOf(cat)+(dx<0?1:-1);if(CATS[i])setCat(CATS[i])}}
-function setCat(c){cat=c;render()}
+async function delEvent(id) {
+  if (!confirm('이 일정을 삭제할까요?')) return;
+  const { error } = await sb.from('events').delete().eq('id', id);
+  if (error) toast(error.message);
+  loadAll();
+}
 
-function dday(d){const t=new Date(today()),k=Math.round((new Date(d)-t)/864e5);return k===0?'D-Day':k>0?'D-'+k:'지남'}
-function vE(){const L=[...E].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),up=L.filter(e=>dday(e.date)!=='지남'),past=L.filter(e=>dday(e.date)==='지남').reverse();
- const row=e=>`<div class="item" style="cursor:default"><div class="dt"><b>${esc(e.date.slice(8,10))}</b>${esc(e.date.slice(5,7))}월</div><div class="bd"><span class="tag">${dday(e.date)}</span><h3>${esc(e.title)}</h3>${e.place?`<div class="mut">📍 <a href="https://map.kakao.com/link/search/${encodeURIComponent(e.place)}" target="_blank" rel="noopener noreferrer">${esc(e.place)}</a></div>`:''}${me.exec?`<button class="btn red sm" style="margin-top:8px" onclick="delEvent('${e.id}')">삭제</button>`:''}</div></div>`;
- return `${me.exec?`<button class="btn" style="margin-bottom:12px" onclick="newEvent()">일정 등록</button>`:''}${up.length?up.map(row).join(''):'<p class="mut" style="text-align:center;padding:30px">예정된 일정이 없습니다.</p>'}${past.length?`<p class="mut">지난 일정</p><div style="opacity:.6">${past.map(row).join('')}</div>`:''}`}
-function newEvent(){openM(`<h3>일정 등록</h3><form onsubmit="addEvent(event)"><input id="ed" type="date" required><input id="ei" required placeholder="일정 제목"><input id="ep" placeholder="장소명 또는 주소 (카카오맵으로 열려요)"><button class="btn">등록</button></form><button class="btn gray" style="margin-top:8px" onclick="closeM()">취소</button>`)}
-function addEvent(e){e.preventDefault();E.push({id:'e'+Date.now(),date:$('ed').value,title:$('ei').value.trim(),place:$('ep').value.trim()});saveDB();toast('일정이 등록되었습니다');closeM();render()}
-function delEvent(id){ask('이 일정을 삭제할까요?',()=>{E=E.filter(x=>x.id!==id);saveDB();toast('삭제되었습니다');render()})}
+/* ===== 사진 ===== */
+function shrink(f) {
+  return new Promise((ok, no) => {
+    const im = new Image(), u = URL.createObjectURL(f);
+    im.onload = () => {
+      const s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = im.width * s; c.height = im.height * s;
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .78));
+    };
+    im.onerror = no; im.src = u;
+  });
+}
 
-/* 단체소개 + 단체별 사진 */
-function vG(){return GROUPS.map((g,i)=>{const p=G['g'+i]&&G['g'+i].photo;
- return `<div class="card" style="padding:0;overflow:hidden">${p?`<img class="gph" src="${esc(p)}" alt="${esc(g[1])}" loading="lazy">`:`<div class="gph ph" aria-hidden="true">${g[0]}</div>`}
- <div style="padding:16px"><h3>${g[1]}</h3><div class="mut">${g[2]}</div><p>${g[4]}</p><div class="tag" style="display:inline-block">${g[3]}</div>
- ${me.exec?`<div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn gray sm" onclick="pickPhoto(${i})">${p?'사진 변경':'사진 등록'}</button>${p?`<button class="btn red sm" onclick="delPhoto(${i})">사진 삭제</button>`:''}</div>`:''}</div></div>`}).join('')}
-function pickPhoto(i){PI=i;$('gfile').value='';$('gfile').click()}
-function shrinkDataUrl(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);
- im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.78))};
- im.onerror=no;im.src=u})}
-async function upPhoto(el){const f=el.files[0];if(!f)return;
- try{toast('사진을 등록하는 중…');const dataUrl=await shrinkDataUrl(f);
-  G['g'+PI]={photo:dataUrl};saveDB();render();toast('사진이 등록되었습니다')}
- catch(x){toast('사진 등록에 실패했습니다')}}
-let CF=null;
-function ask(msg,fn){CF=fn;openM(`<h3>${esc(msg)}</h3><div class="row" style="margin-top:14px"><button class="btn gray" onclick="closeM()">취소</button><button class="btn red" onclick="const f=CF;CF=null;closeM();f&&f()">삭제</button></div>`)}
-function delPhoto(i){ask('이 사진을 삭제할까요?',()=>{delete G['g'+i];saveDB();render();toast('삭제되었습니다')})}
+async function upPhoto(el) {
+  const f = el.files[0]; if (!f) return;
+  toast('사진을 등록하는 중…');
+  try {
+    const photo = await shrink(f);
+    const { error } = await sb.from('group_photos').upsert({ idx: PI, photo });
+    if (error) throw error;
+    toast('사진이 등록되었습니다'); loadAll();
+  } catch (x) { toast('사진 등록 실패: ' + (x.message || '')); }
+  el.value = '';
+}
 
-function pollHtml(n){const p=n.poll,tot=p.o.reduce((s,o)=>s+o.v.length,0),cl=closed(p);
- return `<div class="card" style="margin-top:10px"><span class="tag">${cl?'마감됨':'실명 투표'}${p.end&&!cl?' · ~'+esc(p.end):''}</span><h3>${esc(p.q)}</h3><div class="mut">총 ${tot}명 참여${tab==='p'?' · '+esc(n.title):''}</div>
- ${p.o.map((o,i)=>{const pc=tot?Math.round(o.v.length/tot*100):0;return `<div class="opt ${o.v.includes(uid)?'me':''}"><div class="bar" style="width:${pc}%"></div><div class="row"><b style="cursor:pointer;flex:1" onclick="vote('${n.id}',${i})">${o.v.includes(uid)?'●':'○'} ${esc(o.t)}</b><span class="mut">${pc}% (${o.v.length})</span></div><div class="mut" style="cursor:pointer" onclick="voters('${n.id}',${i})">참여자 ${o.v.length?esc(o.v.map(name).join(', ')).slice(0,60):'없음'} ›</div></div>`}).join('')}</div>`}
-function vP(){const L=N.filter(n=>n.poll);return L.length?L.map(pollHtml).join(''):'<p class="mut" style="text-align:center;padding:40px">진행 중인 투표가 없습니다.</p>'}
-function vote(id,i){const n=N.find(x=>x.id===id);if(!n||closed(n.poll))return toast('마감된 투표입니다');
- if(me.id==='__admin')return toast('관리자 계정은 투표할 수 없습니다. 회원 계정으로 로그인해 주세요');
- const mine={...(V[uid]||{}),[id]:i};V[uid]=mine;applyVotes();saveDB();
- toast('투표가 반영되었습니다');
- if($('modal').style.display==='flex')detail(id);render()}
-function voters(id,i){const o=N.find(x=>x.id===id).poll.o[i];openM(`<h3>${esc(o.t)} (${o.v.length}명)</h3>${o.v.length?o.v.map((v,k)=>`<div class="card" style="padding:8px">${k+1}. ${esc(name(v))}</div>`).join(''):'<p class="mut">아직 없습니다.</p>'}<button class="btn gray" onclick="closeM()">닫기</button>`)}
-function detail(id){const n=N.find(x=>x.id===id);if(!n)return;
- openM(`<span class="tag">${esc(n.cat)}</span><h3>${esc(n.title)}</h3><div class="mut">${esc(n.by)} · ${esc(n.date)}</div><p style="white-space:pre-wrap;line-height:1.6">${link(n.body)}</p>${n.poll?pollHtml(n):''}${me.exec?`<div class="row" style="margin-top:10px"><button class="btn gray sm" onclick="togglePin('${n.id}')">${n.pin?'고정 해제':'상단 고정'}</button><button class="btn gray sm" onclick="editNotice('${n.id}')">수정</button><button class="btn red sm" onclick="delNotice('${n.id}')">삭제</button></div>`:''}<button class="btn gray" style="margin-top:8px" onclick="closeM()">닫기</button>`)}
-function delNotice(id){ask('이 공지를 삭제할까요?',()=>{N=N.filter(x=>x.id!==id);saveDB();toast('삭제되었습니다');render()})}
-function togglePin(id){const n=N.find(x=>x.id===id);if(n){n.pin=!n.pin;saveDB();render()}closeM()}
-function editNotice(id){const n=N.find(x=>x.id===id);openM(`<h3>공지 수정</h3><form onsubmit="saveEdit(event,'${id}')"><select id="ec">${CATS.slice(1).map(c=>`<option ${c===n.cat?'selected':''}>${c}</option>`).join('')}</select><input id="et" required value="${esc(n.title)}"><textarea id="eb" rows="5" required>${esc(n.body)}</textarea><button class="btn">저장</button></form><button class="btn gray" style="margin-top:8px" onclick="closeM()">취소</button>`)}
-function saveEdit(e,id){e.preventDefault();const n=N.find(x=>x.id===id);if(n){n.cat=$('ec').value;n.title=$('et').value.trim();n.body=$('eb').value.trim();saveDB();render();toast('수정되었습니다')}closeM()}
-function newNotice(){openM(`<h3>새 공지 / 투표</h3><form onsubmit="addNotice(event)">
- <select id="nc"><option>행사</option><option>전례</option><option>모임</option><option>일반</option></select>
- <input id="nt" required placeholder="제목"><textarea id="nb" rows="4" required placeholder="내용 (링크는 자동 변환)"></textarea>
- <label><input type="checkbox" id="np" style="width:auto" onchange="$('pf').classList.toggle('hide',!this.checked)"> 투표 첨부</label>
- <div id="pf" class="hide"><input id="nq" placeholder="투표 질문"><label>마감일 (선택)</label><input id="nd" type="date"><input id="n1" placeholder="항목 1"><input id="n2" placeholder="항목 2"><input id="n3" placeholder="항목 3 (선택)"></div>
- <button class="btn">게시하기</button></form><button class="btn gray" style="margin-top:8px" onclick="closeM()">취소</button>`)}
-function addNotice(e){e.preventDefault();let poll=null;
- if($('np').checked){const o=['n1','n2','n3'].map(k=>$(k).value.trim()).filter(Boolean).map(t=>({t,v:[]}));if(o.length<2)return toast('투표 항목을 2개 이상 입력해 주세요');poll={q:$('nq').value.trim()||'의견을 선택해 주세요',o,end:$('nd').value||''}}
- const ts=Date.now();
- N.unshift({id:'n'+ts,ts,cat:$('nc').value,title:$('nt').value.trim(),body:$('nb').value.trim(),by:label(me),date:today().replace(/-/g,'.'),pin:false,poll});
- saveDB();render();toast('공지가 등록되었습니다');closeM()}
+async function delPhoto(i) {
+  if (!confirm('이 사진을 삭제할까요?')) return;
+  await sb.from('group_photos').delete().eq('idx', i);
+  loadAll();
+}
 
-function settingsHtml(){return `<div class="card"><h3>화면 설정</h3><label>화면 모드</label><div class="row" style="margin:4px 0 12px">${[['auto','자동'],['light','화이트'],['dark','다크']].map(([k,t])=>`<button class="chip ${k===TH?'on':''}" style="flex:1" onclick="setTheme('${k}')">${TI[k]} ${t}</button>`).join('')}</div>
- <label>글꼴</label><select onchange="setFont(this.value)">${FONTS.map((f,i)=>`<option value="${i}" ${i===FN?'selected':''}>${f[2]}</option>`).join('')}</select><div class="mut">이 기기에서만 적용됩니다.</div></div>`}
-function vM(){return `<div class="card"><h3>${esc(me.name)} ${esc(me.bap)} ${me.exec?'· 임원':''}</h3><div class="mut">${esc(me.grp)}${me.title?' · '+esc(me.title):''} · ${me.exec?'임원진':'정회원'}</div><div class="mut">연락처: ${esc(me.phone||'-')}</div><button class="btn red sm" style="margin-top:10px" onclick="logout()">로그아웃</button></div>${settingsHtml()}${me.admin?adminHtml():''}`}
-function adminHtml(){const L=M.map((m,i)=>[m,i]).filter(([m])=>(gf==='전체'||m.grp===gf)&&(!q||(m.name+m.bap+(m.phone||'')).includes(q)));
- return `<div class="card"><h3>청년 회원 관리 (${L.length}/${M.length}명)</h3><p class="mut">회원은 앱에서 직접 가입합니다. '직책/권한'에서 직책과 임원 권한을 부여하세요.</p>
- <input placeholder="이름·세례명·연락처 검색" value="${esc(q)}" oninput="q=this.value;keep(this)">
- <select onchange="gf=this.value;render()">${['전체','연합회','성가대','전례부','성서모임'].map(g=>`<option ${g===gf?'selected':''}>${g}</option>`).join('')}</select>
- <div style="overflow-x:auto"><table><tr><th>성명</th><th>연락처</th><th>소속·직책</th><th></th></tr>${L.map(([m,i])=>`<tr><td>${esc(m.name)}${m.title?' · 임원':''}<br><span class="mut">${esc(m.bap)} · ${esc(m.id)}</span></td><td>${esc(m.phone||'-')}</td><td>${esc(m.grp)}<br><span class="mut">${esc(m.title||'-')}</span></td><td><button class="btn gray sm" onclick="openRole(${i})">직책/권한</button> <button class="btn red sm" onclick="delMem(${i})">삭제</button></td></tr>`).join('')}</table></div></div>`}
-function keep(el){const p=el.selectionStart;render();const n=document.querySelector('input[placeholder^="이름"]');if(n){n.focus();n.setSelectionRange(p,p)}}
-function openRole(i){const m=M[i];openM(`<h3>${esc(m.name)} ${esc(m.bap)} (${esc(m.grp)})</h3><label>직책</label><select id="rt"><option value="">직책 없음 (정회원)</option>${(TITLES[m.grp]||[]).map(t=>`<option ${t===m.title?'selected':''}>${t}</option>`).join('')}</select><p class="mut">직책을 지정하면 공지·일정·사진 권한이 생기고, 직책 없음은 권한이 없습니다.</p><button class="btn" onclick="saveRole(${i})">저장</button><button class="btn gray" style="margin-top:8px" onclick="closeM()">취소</button>`)}
-function saveRole(i){const m=M[i],t=$('rt').value;if(m){m.title=t;m.exec=!!t;saveDB();sync();render();toast('저장되었습니다')}closeM()}
-function delMem(i){const m=M[i];if(!m)return;ask(`${m.name} 회원을 삭제할까요?`,()=>{M.splice(i,1);saveDB();render();toast('삭제되었습니다')})}
-
-function resetM(){const m=$('modal'),b=$('mbox');m.classList.remove('out');m.style.backdropFilter=m.style.webkitBackdropFilter=m.style.background='';b.style.transform='';b.style.transition=''}
-function openM(h){resetM();$('mbox').innerHTML=h;$('mbox').scrollTop=0;$('modal').style.display='flex';document.body.style.overflow='hidden'}
-function closeM(){const m=$('modal');if(m.style.display!=='flex'||m.classList.contains('out'))return;m.classList.add('out');setTimeout(()=>{m.style.display='none';document.body.style.overflow='';resetM()},300)}
-{let sy=0,dy=0,on=0;const b=$('mbox'),m=$('modal');
-b.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;dy=0;on=b.scrollTop<=0;b.style.transition='none'},{passive:true});
-b.addEventListener('touchmove',e=>{if(!on||b.scrollTop>0)return;dy=Math.max(0,e.touches[0].clientY-sy);b.style.transform='translateY('+dy+'px)';const k=Math.max(0,1-dy/320);m.style.backdropFilter=m.style.webkitBackdropFilter='blur('+10*k+'px)';m.style.background='rgba(10,18,14,'+.38*k+')'},{passive:true});
-b.addEventListener('touchend',()=>{if(on&&dy>110)closeM();else{b.style.transition='transform .3s cubic-bezier(.2,.9,.3,1)';b.style.transform='';m.style.backdropFilter=m.style.webkitBackdropFilter=m.style.background=''}dy=0})}
-function season(){const n=new Date(),y=n.getFullYear(),t=new Date(y,n.getMonth(),n.getDate());
- const a=y%19,b=y/100|0,c=y%100,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-(b/4|0)-g+15)%30,l=(32+2*e+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,mo=(h+l-7*m+114)/31|0,da=(h+l-7*m+114)%31+1,D=(mm,dd)=>new Date(y,mm,dd),ea=D(mo-1,da),ad=k=>D(mo-1,da+k),d24=D(11,24),adv=new Date(y,11,24-d24.getDay()-21);
- if(t>=D(11,25)||t<=D(0,12))return['성탄 시기','gold'];
- if(t>=adv)return['대림 시기','violet'];
- if(t>=ad(-46)&&t<ea)return['사순 시기','violet'];
- if(t>=ea&&t<=ad(49))return['부활 시기','gold'];
- return['연중 시기','green']}
-addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>14),{passive:true});
-{const S=season();document.documentElement.dataset.season=S[1];$('sea').textContent=S[0]}
-setTheme(TH);setFont(FN);
-initSeedData();
-refresh();
+start();
 </script>
 </body>
 </html>
