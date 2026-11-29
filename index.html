@@ -66,7 +66,7 @@ td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:left;vertical
       <label>세례명</label><input id="rb" required>
       <label>소속</label>
       <select id="rg"><option>연합회</option><option>성가대</option><option>전례부</option><option>성서모임</option></select>
-      <label>휴대폰번호</label><input id="rph" type="tel" required>
+      <label>휴대폰번호</label><input id="rph" type="tel" required maxlength="13" placeholder="01000000000" oninput="fmtPhone(this)">
       <button class="btn">가입하고 입장</button>
     </form>
   </div>
@@ -96,6 +96,17 @@ const SB_KEY = 'sb_publishable_jNzfwah0xLMJaEf0AfDNSw_n0PZqoax';
 const sb = supabase.createClient(SB_URL, SB_KEY);
 
 const $ = id => document.getElementById(id);
+  function fmtPhone(el) {
+  const d = el.value.replace(/\D/g, '').slice(0, 11);
+  el.value = d.length < 4 ? d
+    : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3)
+    : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+}
+
+function normPhone(s) {
+  const d = s.replace(/\D/g, '');
+  return d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : s.trim();
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const CATS = ['전체','행사','전례','모임','일반'];
@@ -145,7 +156,7 @@ async function signup(e) {
   const u = data.user;
   const { error: e2 } = await sb.from('members').insert({
     id: u.id, name: $('rn').value.trim(), bap: $('rb').value.trim(),
-    grp: $('rg').value, phone: $('rph').value.trim(), title: '', exec: false
+    grp: $('rg').value, phone: normPhone($('rph').value), title: '', exec: false
   });
   if (e2) return toast('회원 정보 저장 실패: ' + e2.message);
   await enter(u.id);
