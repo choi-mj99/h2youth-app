@@ -65,7 +65,7 @@ td,th{padding:8px 4px;border-bottom:1px solid var(--ln);text-align:left;vertical
       <label>성명</label><input id="rn" required>
       <label>세례명</label><input id="rb" required>
       <label>소속</label>
-      <select id="rg"><option>연합회</option><option>성가대</option><option>전례부</option><option>성서모임</option></select>
+      <select id="rg"><option>연합회</option><option>성가대</option><option>전례부</option><option>성서모임</option><option>갓앤미</option></select>
       <label>휴대폰번호</label><input id="rph" type="tel" required maxlength="13" placeholder="01000000000" oninput="fmtPhone(this)">
       <button class="btn">가입하고 입장</button>
     </form>
@@ -116,6 +116,7 @@ const GROUPS = [
   ['📖','청년 전례단','독서·해설 봉사','매주 주일 오후 6시 30분','청년미사의 독서, 보편지향기도, 해설을 담당합니다.'],
   ['🎵','그향가득 청년 성가대','성가 찬양','매주 주일 오후 5시','주일 청년미사와 축일 전례를 성가로 풍성하게 합니다.'],
   ['🔥','청년 성서모임','말씀 나눔','매주 목요일 저녁 8시','복음 그룹 공부로 말씀을 묵상하고 신앙을 나눕니다.']
+    ['🌱','갓앤미','비단체 청년부','[모임 시간]','[소개 문구]']
 ];
 
 let me = null, M = [], N = [], E = [], V = [], G = {}, cat = '전체', tab = 'n', PI = 0, subscribed = false;
@@ -326,7 +327,7 @@ function editMember(id) {
     <label>성명</label><input id="em_n" value="${esc(m.name)}">
     <label>세례명</label><input id="em_b" value="${esc(m.bap)}">
     <label>소속</label>
-    <select id="em_g">${['연합회','성가대','전례부','성서모임'].map(g => `<option ${g === m.grp ? 'selected' : ''}>${g}</option>`).join('')}</select>
+    <select id="em_g">${['연합회','성가대','전례부','성서모임','갓앤미'].map(g => `<option ${g === m.grp ? 'selected' : ''}>${g}</option>`).join('')}</select>
     <label>휴대폰번호</label>
     <input id="em_p" value="${esc(m.phone || '')}" maxlength="13" oninput="fmtPhone(this)">
     <button class="btn" onclick="saveMember('${id}')">저장</button>
